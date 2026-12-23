@@ -42,8 +42,8 @@ graph TD
 ```mermaid
 C4Container
     Person(user, "User", "Developer monitoring the system")
-    Container(blazor, "Blazor Frontend", ".NET 9 WASM", "Displays live incidents and AI analysis")
-    Container(api, "ASP.NET Core API", ".NET 9 Web API", "Orchestrates AI agents and processes messages")
+    Container(blazor, "Blazor Frontend", ".NET 10 WASM", "Displays live incidents and AI analysis")
+    Container(api, "ASP.NET Core API", ".NET 10 Web API", "Orchestrates AI agents and processes messages")
     Container(rabbitmq, "RabbitMQ", "Docker Container", "Buffers incident reports")
     ContainerDb(store, "In-Memory Store", "Singleton", "Stores processed incidents")
     
@@ -58,7 +58,7 @@ C4Container
 ## 🛠️ Getting Started
 
 ### Prerequisites
-*   .NET 9 SDK
+*   .NET 10 SDK
 *   Docker (for RabbitMQ)
 
 ### Quick Start (One Command)
