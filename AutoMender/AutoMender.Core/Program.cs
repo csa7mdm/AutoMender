@@ -20,6 +20,7 @@ builder.Services.AddCors(options =>
         policy => policy.WithOrigins(
                             "http://localhost:5031",      // Local development
                             "http://localhost:5030",      // Alternative local port
+                            "http://localhost:5110",      // start-dev.sh and launchSettings.json
                             "http://automender-web:80"    // Docker container
                         )
                         .AllowAnyMethod()
