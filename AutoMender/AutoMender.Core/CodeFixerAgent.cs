@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.SemanticKernel;
+using Microsoft.SemanticKernel.ChatCompletion;
 using Microsoft.Extensions.DependencyInjection; // For ServiceCollection to build kernel
 using Microsoft.SemanticKernel.Connectors.OpenAI; // Correct namespace for kernel builder extensions
 
@@ -86,18 +87,14 @@ INPUT DATA:
 
             var kernel = builder.Build();
             
-            var function = kernel.CreateFunctionFromPrompt(FixerPrompt);
-            
-            var arguments = new KernelArguments
-            {
-                ["source_code"] = sourceCode,
-                ["error_log"] = errorLog
-            };
+            // Sent as a plain message: a prompt template would HTML-encode the code (List<string> becomes List&lt;string&gt;)
+            var chat = new ChatHistory();
+            chat.AddUserMessage(FixerPrompt.Replace("{{error_log}}", errorLog).Replace("{{source_code}}", sourceCode));
 
             try 
             {
-                var result = await function.InvokeAsync(kernel, arguments);
-                return result.GetValue<string>() ?? string.Empty;
+                var result = await kernel.GetRequiredService<IChatCompletionService>().GetChatMessageContentAsync(chat);
+                return result.Content ?? string.Empty;
             }
             catch (Exception ex)
             {
