@@ -49,5 +49,5 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-// Run on port 7071 to match previous Azure Functions port
-app.Run("http://localhost:7071");
+// Address comes from configuration: launchSettings.json or --urls locally (7071), port 8080 in the container image
+app.Run();

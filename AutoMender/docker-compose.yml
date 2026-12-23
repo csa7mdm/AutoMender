@@ -15,7 +15,7 @@ services:
       context: ./AutoMender.Core
       dockerfile: Dockerfile
     ports:
-      - "7071:80"
+      - "127.0.0.1:7071:8080"
     environment:
       - RabbitMQConnection=amqp://guest:guest@rabbitmq:5672
       - OpenAI_ApiKey=${OpenAI_ApiKey}
