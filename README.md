@@ -1,10 +1,11 @@
 # AutoMender: Self-Healing .NET Core AI Agent 🤖✨
 
-![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen)
-![.NET Version](https://img.shields.io/badge/.NET-9.0-purple)
+[![Build & Test](https://github.com/csa7mdm/AutoMender/actions/workflows/build-test.yml/badge.svg)](https://github.com/csa7mdm/AutoMender/actions/workflows/build-test.yml)
+![.NET Version](https://img.shields.io/badge/.NET-10.0-purple)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-Integrated-orange)
 ![AI Powered](https://img.shields.io/badge/AI-Semantic%20Kernel-red)
+[![GitHub Stars](https://img.shields.io/github/stars/csa7mdm/AutoMender?style=social)](https://github.com/csa7mdm/AutoMender/stargazers)
 
 **AutoMender** is an advanced **Autonomous AI Agent** designed to monitor, analyze, and *automatically fix* runtime exceptions in .NET applications. By integrating **RabbitMQ** for asynchronous messaging, **Roslyn** for static analysis, and **Generative AI** (OpenAI/Groq/DeepSeek), it creates a robust self-healing ecosystem.
 
@@ -16,7 +17,7 @@
 *   **Autonomous Code Fixing**: Uses Semantic Kernel to analyze stack traces and generate safe, compilable fixes.
 *   **Validation Gate**: Roslyn-based `CompileCheck` ensures no broken code is ever proposed.
 *   **Dynamic AI Configuration**: Switch between **OpenAI**, **Groq**, or **DeepSeek** at runtime without redeploying.
-*   **Cloud Agnostic**: Built on **ASP.NET Core 9.0**, running in portable Docker containers. Deploy to AWS, Azure, GCP, or on-prem.
+*   **Cloud Agnostic**: Built on **ASP.NET Core 10.0**, running in portable Docker containers. Deploy to AWS, Azure, GCP, or on-prem.
 *   **Unified Full-Stack Experience**: Bundled with a bash orchestrator (`start-dev.sh`) to run Backend, Frontend, and Infrastructure in one command.
 
 ---
@@ -112,3 +113,11 @@ Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for de
 
 ## 📄 License
 This project is licensed under the [MIT License](LICENSE).
+
+## Related Projects
+
+Part of the broader .NET & AI tooling portfolio by [csa7mdm](https://github.com/csa7mdm):
+
+- [DotNetDevMCP](https://github.com/csa7mdm/DotNetDevMCP): Roslyn & MSBuild MCP server for AI coding agents
+- [mizan](https://github.com/csa7mdm/mizan): Local-first multi-agent coding control plane
+- [a2a-gateway](https://github.com/csa7mdm/a2a-gateway): Rust A2A v1.0 and MCP 2.0 edge gateway
